@@ -1,0 +1,40 @@
+services:
+  postgres:
+    container_name: ms-app
+    image: postgres
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: Bionique2@
+      PGDATA: /var/lib/data
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    networks:
+      - ms-app-net
+    ports:
+      - '5432:5432'
+    restart: unless-stopped
+  pgadmin:
+    container_name: ms-pgadmin-app
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-pgadmin@pgadmin.org}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-pgadmin}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    networks:
+      - ms-app-net
+    volumes:
+      - pgadmin:/var/lib/pgadmin/data
+    ports:
+      - '5050:80'
+    restart: unless-stopped
+
+
+
+
+
+networks:
+  ms-app-net:
+    driver: bridge
+volumes:
+  postgres:
+  pgadmin:
